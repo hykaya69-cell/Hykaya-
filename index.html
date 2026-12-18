@@ -132,16 +132,12 @@
     display: none;
   }
 
-  .footer-credit {
-    margin-top: 40px;
-    font-size: 14px;
-    color: #aaa;
-  }
-
-  .footer-credit a {
-    color: #f31414;
-    text-decoration: none;
-    font-weight: bold;
+  .qr-img {
+    width: 150px;
+    height: 150px;
+    background: #ffffff;
+    padding: 6px;
+    border-radius: 10px;
   }
 </style>
 </head>
@@ -177,20 +173,16 @@
   >
     Donations (Cryptocurrencies)
   </button>
-
-  <div class="footer-credit">
-    Designed by: <a href="https://twitter.com/GamerHack93">@GamerHack93</a> | Customized for Hekaya Store
-  </div>
 </div>
 
 <div id="crypto">
   <h1 style="font-size: 18px;color: #f31414;">Donate with Bitcoin (BTC):</h1>
-  <img src="btc.jpg" width="150" height="150">
+  <img src="btc-qr.png" alt="BTC QR Code" class="qr-img">
   <br>
   <h1 style="font-size: 16px; word-break: break-all;">bc1q6cnsykmvem6zgw8wag3ygee0jkhtxj6rkp2nrm</h1>
   <br>
   <h1 style="font-size: 18px;color: #f31414;">Donate with Ethereum (ETH):</h1>
-  <img src="eth.jpg" width="150" height="150">
+  <img src="eth-qr.png" alt="ETH QR Code" class="qr-img">
   <h1 style="font-size: 16px; word-break: break-all;">0x7Ae1825ddE196925dB8B7832F436cA0eAeaF932c</h1>
   <br>
   <button class="btn" onclick="load_menu()"> Return </button>
