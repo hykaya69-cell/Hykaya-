@@ -1,7 +1,9 @@
 CACHE MANIFEST
+# v2 - Hekaya Store offline assets
 
 CACHE:
 ../style.css
+../1797613466715.jpg
 goldhen_2.4b18.14.bin
 index.html
 wobkot/kernel.js
@@ -11,6 +13,5 @@ wobkot/userland.js
 wobkot/worker.js
 wobkot/ps4/afterglow.js
 wobkot/ps4/impl.js
-
 NETWORK:
 *
