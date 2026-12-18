@@ -8,45 +8,28 @@
 <style>
   body {
     background-color: #0d0d0d;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), url('my_file_a4dbac_final.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.85)), url('1797613466715.jpg');
     background-size: cover;
-    background-position: center top;
+    background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
     color: #ffffff;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
-    padding: 0;
-  }
-
-  /* بانر حكاية العلوي */
-  .banner-container {
-    max-width: 1000px;
-    margin: 20px auto;
-    padding: 10px;
-    text-align: center;
-  }
-
-  .banner-img {
-    width: 100%;
-    max-width: 900px;
-    height: auto;
-    border-radius: 12px;
-    box-shadow: 0 8px 25px rgba(243, 20, 20, 0.4);
-    border: 2px solid #f31414;
+    padding: 20px 10px;
   }
 
   .header-info {
     text-align: center;
-    margin-top: 15px;
-    margin-bottom: 25px;
+    margin: 15px auto 25px;
+    max-width: 900px;
   }
 
   .store-title {
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 800;
-    color: #f31414;
-    text-shadow: 0 0 10px rgba(243, 20, 20, 0.8);
+    color: #ff2a2a;
+    text-shadow: 0 0 14px rgba(243, 20, 20, 0.9);
     margin: 5px 0;
     text-transform: uppercase;
   }
@@ -57,21 +40,20 @@
     margin-bottom: 10px;
   }
 
-  /* تعديل نمط القائمة والأزرار لتناسب التصميم الجديد */
   #menu {
     max-width: 800px;
     margin: 0 auto;
     padding: 20px;
-    background: rgba(15, 15, 15, 0.85);
+    background: rgba(15, 15, 15, 0.78);
     border-radius: 15px;
-    border: 1px solid rgba(243, 20, 20, 0.3);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    border: 1px solid rgba(243, 20, 20, 0.35);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.75);
     text-align: center;
   }
 
   .fw-header {
     font-size: 20px;
-    color: #f31414;
+    color: #ff3b3b;
     margin-bottom: 20px;
     font-weight: bold;
     text-shadow: 0 0 5px rgba(243, 20, 20, 0.5);
@@ -127,14 +109,16 @@
     color: #ffffff;
     margin: 15px 0;
     min-height: 35px;
-    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+    text-align: center;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.85);
   }
 
   hr {
     border: 0;
     height: 1px;
     background: linear-gradient(to right, transparent, #f31414, transparent);
-    margin: 20px 0;
+    margin: 20px auto;
+    max-width: 800px;
   }
 
   #crypto {
@@ -151,7 +135,7 @@
   .footer-credit {
     margin-top: 40px;
     font-size: 14px;
-    color: #888;
+    color: #aaa;
   }
 
   .footer-credit a {
@@ -167,12 +151,9 @@
 var histlength=history.length;history.go(-histlength + 2);
 </script>
 
-<div class="banner-container">
-  <img src="my_file_a4dbac_final.jpg" alt="Hekaya Store Banner" class="banner-img">
-  <div class="header-info">
-    <div class="store-title">Hekaya Store</div>
-    <div class="store-subtitle">جميع خدمات البلايستيشن | 01020020343</div>
-  </div>
+<div class="header-info">
+  <div class="store-title">Hekaya Store</div>
+  <div class="store-subtitle">جميع خدمات البلايستيشن | 01020020343</div>
 </div>
 
 <h1 id="msgs" class="page-title">Hekaya Store Exploit Host</h1>
@@ -180,24 +161,24 @@ var histlength=history.length;history.go(-histlength + 2);
 
 <div id="menu">
   <div class="fw-header">Select Your Firmware</div>
-  
+
   <button class="btn btn-multi" onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'" onmouseout="msgs.innerHTML='Hekaya Store Exploit Host'" onclick="location.replace('g2all/index.html')"> GoldHEN Multi FW </button>
   <br><br>
-  
+
   <button class="btn" onmouseover="msgs.innerHTML='PS4 5.05 FW Host v2.5'" onmouseout="msgs.innerHTML='Hekaya Store Exploit Host'" onclick="location.replace('505/index.html')"> 5.05 FW v2.5 </button>
   <a href="672goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW GoldHEN Host'" onmouseout="msgs.innerHTML='Hekaya Store Exploit Host'"> 6.72 FW GoldHEN </button></a>
   <a href="672/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW Host v3.0'" onmouseout="msgs.innerHTML='Hekaya Store Exploit Host'"> 6.72 FW v3.0 </button></a>
   <br>
-  
+
   <a href="900goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW GoldHEN Host - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='Hekaya Store Exploit Host'"> 9.00 FW GoldHEN </button></a>
   <a href="900v3/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW Host v3.0 - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='Hekaya Store Exploit Host'"> 9.00 FW v3.0 </button></a>
   <br>
-  
+
   <button class="btn" onmouseover="msgs.innerHTML='Restore a Host to User&#8217;s Guide without using DNS'" onmouseout="msgs.innerHTML='Hekaya Store Exploit Host'" onclick="location.replace('restore/index.html')"> Restore Host </button>
   <br>
-  
+
   <button class="btn btn-onln" onmouseover="msgs.innerHTML='Support our store and services'" onmouseout="msgs.innerHTML='Hekaya Store Exploit Host'" onclick="donations()"> Donations (Cryptocurrencies) </button>
-  
+
   <div class="footer-credit">
     Designed by: <a href="https://twitter.com/GamerHack93">@GamerHack93</a> | Customized for Hekaya Store
   </div>
