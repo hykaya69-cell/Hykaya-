@@ -1,9 +1,8 @@
 CACHE MANIFEST
-# v4 - Hekaya Store offline assets (with background)
+# v5 - Hekaya Store offline assets (background removed from cache)
 
 CACHE:
 ../style.css
-../1797613466715.jpg
 goldhen_2.4b18.14.bin
 index.html
 wobkot/kernel.js
