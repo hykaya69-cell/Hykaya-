@@ -20,10 +20,7 @@
     text-align: center;
   }
 
-  .wrap {
-    max-width: 960px;
-    margin: 0 auto;
-  }
+  .wrap { max-width: 960px; margin: 0 auto; }
 
   .hero-brand {
     margin: 8px auto 16px;
@@ -61,11 +58,15 @@
     font-weight: 700;
     color: #e6e6ea;
     direction: ltr;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
   }
 
   .phone-big {
     display: inline-block;
-    margin-left: 6px;
     padding: 4px 14px;
     border-radius: 10px;
     font-size: clamp(28px, 5vw, 40px);
@@ -80,7 +81,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     padding: 18px 22px;
     margin: 0 0 34px;
     border-radius: 14px;
@@ -105,10 +106,8 @@
     box-shadow: 0 0 12px #22c55e;
   }
 
-  .status-sub {
-    font-size: 15px;
-    color: #b8b8c2;
-  }
+  .status-sub { font-size: 15px; color: #b8b8c2; }
+  .diag-line { font-size: 14px; color: #d4d4de; direction: ltr; }
 
   .grid {
     display: grid !important;
@@ -134,50 +133,23 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     cursor: pointer;
     direction: rtl;
-    transition: transform 0.15s ease, border-color 0.15s ease;
   }
 
-  .card:hover, .card:focus {
-    transform: translateY(-2px);
-    border-color: rgba(255, 65, 78, 0.75);
-  }
-
-  .card-icon {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    fill: #f5c542;
-    margin-bottom: 2px;
-  }
-
+  .card-icon { width: 42px; height: 42px; flex-shrink: 0; fill: #f5c542; }
   .card-icon.red { fill: #ff3b47; }
   .card-icon.green { fill: #25d366; }
   .card-icon.silver { fill: #e4e4ea; }
 
   .card-title {
     display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
     font-size: 23px;
     font-weight: 800;
     color: #ffffff !important;
     direction: ltr;
   }
-
   .card-title.ar { direction: rtl; }
-
-  .card-desc {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    font-size: 15px;
-    color: #b5b5c0 !important;
-  }
-
-  .card.wide {
-    grid-column: 1 / -1 !important;
-    min-height: 140px;
-  }
+  .card-desc { display: block !important; font-size: 15px; color: #b5b5c0 !important; }
+  .card.wide { grid-column: 1 / -1 !important; min-height: 140px; }
 
   .ps-glyphs {
     margin: 28px 0 12px;
@@ -187,12 +159,7 @@
     direction: ltr;
   }
 
-  .footer-note {
-    font-size: 15px;
-    color: #c8c8d2;
-    direction: rtl;
-    line-height: 1.7;
-  }
+  .footer-note { font-size: 15px; color: #c8c8d2; direction: rtl; line-height: 1.7; }
 
   @media (max-width: 640px) {
     .grid { grid-template-columns: 1fr !important; }
@@ -205,49 +172,39 @@ var appCache = window.applicationCache;
 function updateStatus(text, color) {
     var el = document.getElementById("cacheMsg");
     var dot = document.getElementById("cacheDot");
-    if (el) el.innerHTML = text;
-    if (el && color) el.style.color = color;
-    if (dot && color) {
-        dot.style.background = color;
-        dot.style.boxShadow = "0 0 12px " + color;
-    }
+    if (el) { el.innerHTML = text; el.style.color = color; }
+    if (dot) { dot.style.background = color; dot.style.boxShadow = "0 0 12px " + color; }
+}
+
+function updateDiag() {
+    var d = document.getElementById("diagInfo");
+    var ua = navigator.userAgent.match(/PlayStation 4[ /]([\d.]+)/i);
+    var fw = ua ? ua[1] : "Non-PS4";
+    var st = appCache ? appCache.status : -1;
+    var map = { 0: "Uncached", 1: "Idle (Cached)", 2: "Checking", 3: "Downloading", 4: "UpdateReady", 5: "Obsolete" };
+    if (d) d.textContent = "FW: " + fw + " | Cache: " + (map[st] || ("Status " + st));
 }
 
 if (appCache) {
-    appCache.addEventListener("checking", function() {
-        updateStatus("Checking for Cache Updates...", "#facc15");
-    }, false);
-
-    appCache.addEventListener("downloading", function() {
-        updateStatus("Installing Offline Cache... Please Wait", "#facc15");
-    }, false);
-
+    appCache.addEventListener("checking", function() { updateDiag(); updateStatus("Checking for Cache Updates...", "#facc15"); }, false);
+    appCache.addEventListener("downloading", function() { updateDiag(); updateStatus("Installing Offline Cache... Please Wait", "#facc15"); }, false);
     appCache.addEventListener("cached", function() {
+        updateDiag();
         updateStatus("Cache Installed Successfully! Returning...", "#4ade80");
-        setTimeout(function() {
-            window.location.replace("index.html");
-        }, 1200);
+        setTimeout(function() { window.location.replace("index.html"); }, 1200);
     }, false);
-
     appCache.addEventListener("updateready", function() {
+        updateDiag();
         try { appCache.swapCache(); } catch (e) {}
         updateStatus("Cache Updated! Reloading...", "#4ade80");
-        setTimeout(function() {
-            window.location.replace("index.html");
-        }, 1000);
+        setTimeout(function() { window.location.replace("index.html"); }, 1000);
     }, false);
-
-    appCache.addEventListener("noupdate", function() {
-        updateStatus("Offline Cache Ready", "#4ade80");
-    }, false);
-
-    appCache.addEventListener("error", function() {
-        updateStatus("Cache Error! Clear Browser Data & Try Again", "#ff4d5a");
-    }, false);
+    appCache.addEventListener("noupdate", function() { updateDiag(); updateStatus("Offline Cache Ready", "#4ade80"); }, false);
+    appCache.addEventListener("error", function() { updateDiag(); updateStatus("Cache Error! Clear Browser Data & Try Again", "#ff4d5a"); }, false);
 }
 </script>
 </head>
-<body>
+<body onload="updateDiag()">
 <div class="wrap">
   <div class="hero-brand">
     <div class="hm-big">HM</div>
@@ -255,7 +212,8 @@ if (appCache) {
   </div>
 
   <div class="contact-line">
-    Hekaya Store | <span class="phone-big">01020020343</span>
+    <span>Hekaya Store |</span>
+    <span class="phone-big">01020020343</span>
   </div>
 
   <div class="status-bar">
@@ -264,6 +222,7 @@ if (appCache) {
       <span id="cacheMsg">Installing Offline Cache... Please Wait</span>
     </div>
     <div class="status-sub">Manifest: wobkot.manifest | Firmwares: 9.00 - 14.02</div>
+    <div class="diag-line" id="diagInfo">FW: Detecting... | Cache: Checking...</div>
   </div>
 
   <div class="grid">
