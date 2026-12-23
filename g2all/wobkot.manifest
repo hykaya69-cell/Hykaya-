@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v6 - Hekaya Store offline assets (CSS self-contained, no images)
+# v7 - Hekaya Store offline assets (CSS self-contained, no images)
 
 CACHE:
 cachewobkot.html
@@ -12,6 +12,5 @@ wobkot/userland.js
 wobkot/worker.js
 wobkot/ps4/afterglow.js
 wobkot/ps4/impl.js
-
 NETWORK:
 *
