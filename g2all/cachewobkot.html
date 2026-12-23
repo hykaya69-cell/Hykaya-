@@ -1,65 +1,308 @@
 <!DOCTYPE html>
-<html manifest="wobkot.manifest">
+<html lang="ar" manifest="wobkot.manifest">
 <head>
 <meta charset="UTF-8">
-<title>Hekaya Store | 01020020343 - Cache</title>
-<link rel="stylesheet" href="../style.css">
+<title>Hekaya Store - Offline Cache (9.00 - 14.02)</title>
 <style>
+  * { box-sizing: border-box; }
+
   body {
-    background-color: #0d0d0d;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.88)), url('../1797613466715.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: #ffffff;
     margin: 0;
-    padding: 20px;
+    padding: 28px 18px 42px;
+    min-height: 100vh;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      radial-gradient(circle at top, rgba(190, 22, 34, 0.34) 0%, #14080a 48%, #070708 100%);
+    background-size: 44px 44px, 44px 44px, 100% 100%;
+    text-align: center;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .hero-brand {
+    margin: 8px auto 16px;
+    padding: 26px 28px 22px;
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(36, 14, 18, 0.94), rgba(12, 12, 15, 0.98));
+    border: 1px solid rgba(255, 58, 72, 0.55);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 32px rgba(210, 25, 38, 0.25);
+  }
+
+  .hm-big {
+    font-size: clamp(78px, 15vw, 124px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: 10px;
+    direction: ltr;
+    background: linear-gradient(180deg, #ffffff 10%, #ff7a82 52%, #d91424 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 6px 18px rgba(220, 20, 35, 0.45));
+  }
+
+  .hero-title {
+    margin-top: 10px;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    color: #f5f5f7;
+    direction: rtl;
+  }
+
+  .contact-line {
+    margin: 14px 0 22px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #e6e6ea;
+    direction: ltr;
+  }
+
+  .phone-big {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 4px 14px;
+    border-radius: 10px;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #ff4d5a;
+    background: rgba(255, 42, 56, 0.12);
+    border: 1px solid rgba(255, 77, 90, 0.45);
+  }
+
+  .status-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 22px;
+    margin: 0 0 34px;
+    border-radius: 14px;
+    background: rgba(20, 20, 24, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .status-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #4ade80;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 12px #22c55e;
+  }
+
+  .status-sub {
+    font-size: 15px;
+    color: #b8b8c2;
+  }
+
+  .grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    margin-top: 8px;
+  }
+
+  .card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px;
+    min-height: 156px;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 30px 22px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: #ffffff !important;
+    background: linear-gradient(160deg, rgba(32, 32, 38, 0.94), rgba(16, 16, 20, 0.96));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    cursor: pointer;
+    direction: rtl;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .card:hover, .card:focus {
+    transform: translateY(-2px);
+    border-color: rgba(255, 65, 78, 0.75);
+  }
+
+  .card-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    fill: #f5c542;
+    margin-bottom: 2px;
+  }
+
+  .card-icon.red { fill: #ff3b47; }
+  .card-icon.green { fill: #25d366; }
+  .card-icon.silver { fill: #e4e4ea; }
+
+  .card-title {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-size: 23px;
+    font-weight: 800;
+    color: #ffffff !important;
+    direction: ltr;
+  }
+
+  .card-title.ar { direction: rtl; }
+
+  .card-desc {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-size: 15px;
+    color: #b5b5c0 !important;
+  }
+
+  .card.wide {
+    grid-column: 1 / -1 !important;
+    min-height: 140px;
+  }
+
+  .ps-glyphs {
+    margin: 28px 0 12px;
+    font-size: 22px;
+    letter-spacing: 14px;
+    color: rgba(255, 255, 255, 0.65);
+    direction: ltr;
+  }
+
+  .footer-note {
+    font-size: 15px;
+    color: #c8c8d2;
+    direction: rtl;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr !important; }
+    .card.wide { grid-column: auto !important; }
   }
 </style>
-</head>
-<body>
 <script>
-function DLProgress(e) {
-    var percent = e.total ? Math.round((e.loaded / e.total) * 100) : 0;
-    var msgs = document.getElementById("msgs");
-    if (msgs) {
-        msgs.innerHTML = "Installing Offline Cache: " + percent + "%";
+var appCache = window.applicationCache;
+
+function updateStatus(text, color) {
+    var el = document.getElementById("cacheMsg");
+    var dot = document.getElementById("cacheDot");
+    if (el) el.innerHTML = text;
+    if (el && color) el.style.color = color;
+    if (dot && color) {
+        dot.style.background = color;
+        dot.style.boxShadow = "0 0 12px " + color;
     }
 }
 
-function DisplayCacheProgress() {
-    var msgs = document.getElementById("msgs");
-    if (msgs) {
-        msgs.innerHTML = "Cache Installed Successfully ✔";
+if (appCache) {
+    appCache.addEventListener("checking", function() {
+        updateStatus("Checking for Cache Updates...", "#facc15");
+    }, false);
+
+    appCache.addEventListener("downloading", function() {
+        updateStatus("Installing Offline Cache... Please Wait", "#facc15");
+    }, false);
+
+    appCache.addEventListener("cached", function() {
+        updateStatus("Cache Installed Successfully! Returning...", "#4ade80");
         setTimeout(function() {
-            msgs.innerHTML = "Now Close And Re-Open Your Browser ...";
-            setTimeout(function() {
-                window.location.replace("index.html");
-            }, 1200);
-        }, 1500);
-    }
-}
+            window.location.replace("index.html");
+        }, 1200);
+    }, false);
 
-if (window.applicationCache) {
-    window.applicationCache.addEventListener("progress", DLProgress, false);
-    window.applicationCache.oncached = DisplayCacheProgress;
-    window.applicationCache.onupdateready = function() {
-        try {
-            window.applicationCache.swapCache();
-        } catch (err) {}
-        DisplayCacheProgress();
-    };
-    window.applicationCache.onerror = function() {
-        var msgs = document.getElementById("msgs");
-        if (msgs) {
-            msgs.innerHTML = "Error Installing Cache! - Clear Cookies & Website Data, then Re-Open.";
-        }
-    };
+    appCache.addEventListener("updateready", function() {
+        try { appCache.swapCache(); } catch (e) {}
+        updateStatus("Cache Updated! Reloading...", "#4ade80");
+        setTimeout(function() {
+            window.location.replace("index.html");
+        }, 1000);
+    }, false);
+
+    appCache.addEventListener("noupdate", function() {
+        updateStatus("Offline Cache Ready", "#4ade80");
+    }, false);
+
+    appCache.addEventListener("error", function() {
+        updateStatus("Cache Error! Clear Browser Data & Try Again", "#ff4d5a");
+    }, false);
 }
 </script>
-<h1>Hekaya Store | 01020020343</h1>
-<hr>
-<br>
-<h1 id="msgs" style="font-size: 30px;margin-top: 77px;margin-bottom: 180px;">Starting Cache Installation...</h1>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero-brand">
+    <div class="hm-big">HM</div>
+    <div class="hero-title">حكاية إستور</div>
+  </div>
+
+  <div class="contact-line">
+    Hekaya Store | <span class="phone-big">01020020343</span>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-main">
+      <span class="dot" id="cacheDot"></span>
+      <span id="cacheMsg">Installing Offline Cache... Please Wait</span>
+    </div>
+    <div class="status-sub">Manifest: wobkot.manifest | Firmwares: 9.00 - 14.02</div>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="index.html">
+      <svg class="card-icon" viewBox="0 0 24 24"><path d="M5 18l-2-11 5.5 3.5L12 5l3.5 5.5L21 7l-2 11H5zm0 2h14v2H5v-2z"/></svg>
+      <div class="card-title">GoldHEN v2.4b18.14</div>
+      <div class="card-desc">العودة لصفحة الاستغلال الرئيسية</div>
+    </a>
+
+    <a class="card" href="https://wa.me/201020020343" target="_blank" rel="noopener">
+      <svg class="card-icon silver" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h4l-2 3h14l-2-3h4c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-11 7H8v2H6v-2H4v-2h2V9h2v2h2v2zm5 2c-.8 0-1.5-.7-1.5-1.5S14.2 12 15 12s1.5.7 1.5 1.5S15.8 15 15 15zm3-3c-.8 0-1.5-.7-1.5-1.5S17.2 9 18 9s1.5.7 1.5 1.5S18.8 12 18 12z"/></svg>
+      <div class="card-title ar">تحميل ألعاب</div>
+      <div class="card-desc">ألعاب بلايستيشن 4 و 5</div>
+    </a>
+
+    <a class="card" href="https://wa.me/201020020343" target="_blank" rel="noopener">
+      <svg class="card-icon silver" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.14 7.14 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      <div class="card-title ar">برمجة وصيانة</div>
+      <div class="card-desc">تعديل السوفت وير والواجهة</div>
+    </a>
+
+    <a class="card" href="https://wa.me/201020020343" target="_blank" rel="noopener">
+      <svg class="card-icon green" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.66 15L2 22l5.15-1.35A10 10 0 1 0 12 2zm5.2 14.3c-.22.62-1.28 1.19-1.78 1.26-.48.07-1.08.1-1.75-.11-.4-.13-.92-.3-1.59-.59-2.8-1.21-4.63-4.03-4.77-4.22-.14-.19-1.14-1.52-1.14-2.9s.72-2.06.98-2.34c.26-.28.56-.35.75-.35h.54c.17 0 .41-.06.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.38-.42.51-.14.14-.29.3-.12.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.7-.15 1.32z"/></svg>
+      <div class="card-title ar">دعم فني واتساب</div>
+      <div class="card-desc">01020020343</div>
+    </a>
+
+    <a class="card wide" href="index.html">
+      <svg class="card-icon red" viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/></svg>
+      <div class="card-title">Offline Cache</div>
+      <div class="card-desc">جاهز للتشغيل بدون إنترنت</div>
+    </a>
+  </div>
+
+  <div class="ps-glyphs">✕ ○ △ □</div>
+  <div class="footer-note">
+    كل ما يخص البلايستيشن .. في مكان واحد | حكاية إستور<br>
+    جاري تثبيت الكاش .. انتظر حتى يكتمل التحميل
+  </div>
+</div>
 </body>
 </html>
