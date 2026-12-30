@@ -1,203 +1,186 @@
-<!DOCTYPE html>
-<html lang="ar">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hekaya Store - PS4 Exploit Host</title>
-<link rel="stylesheet" href="style.css">
-<style>
-  body {
-    background-color: #0d0d0d;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.85)), url('1797613466715.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    color: #ffffff;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    padding: 20px 10px;
-  }
-
-  .header-info {
-    text-align: center;
-    margin: 15px auto 25px;
-    max-width: 900px;
-  }
-
-  .store-title {
-    font-size: 34px;
-    font-weight: 800;
-    color: #ff2a2a;
-    text-shadow: 0 0 14px rgba(243, 20, 20, 0.9);
-    margin: 5px 0;
-    text-transform: uppercase;
-  }
-
-  .store-subtitle {
-    font-size: 18px;
-    color: #ffffff;
-    margin-bottom: 10px;
-  }
-
-  #menu {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-    background: rgba(15, 15, 15, 0.78);
-    border-radius: 15px;
-    border: 1px solid rgba(243, 20, 20, 0.35);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.75);
-    text-align: center;
-  }
-
-  .fw-header {
-    font-size: 20px;
-    color: #ff3b3b;
-    margin-bottom: 20px;
-    font-weight: bold;
-    text-shadow: 0 0 5px rgba(243, 20, 20, 0.5);
-  }
-
-  .btn {
-    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
-    color: #fff;
-    border: 2px solid #f31414;
-    border-radius: 8px;
-    padding: 12px 25px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 8px;
-    transition: all 0.3s ease;
-    min-width: 200px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  }
-
-  .btn:hover {
-    background: #f31414;
-    color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 0 15px rgba(243, 20, 20, 0.6);
-  }
-
-  .btn-multi {
-    background: linear-gradient(135deg, #f31414, #990000);
-    border: 2px solid #ff4d4d;
-    font-size: 18px;
-    padding: 14px 35px;
-    width: 90%;
-    max-width: 480px;
-  }
-
-  .btn-multi:hover {
-    background: #ff2a2a;
-    box-shadow: 0 0 20px rgba(255, 42, 42, 0.8);
-  }
-
-  .btn-onln {
-    background: #333;
-    border: 1px solid #555;
-    margin-top: 40px !important;
-    margin-bottom: 20px !important;
-    width: 90%;
-    max-width: 468px;
-  }
-
-  #msgs {
-    font-size: 22px;
-    color: #ffffff;
-    margin: 15px 0;
-    min-height: 35px;
-    text-align: center;
-    text-shadow: 0 2px 5px rgba(0,0,0,0.85);
-  }
-
-  hr {
-    border: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, #f31414, transparent);
-    margin: 20px auto;
-    max-width: 800px;
-  }
-
-  #crypto {
-    max-width: 600px;
-    margin: 20px auto;
-    padding: 25px;
-    background: rgba(15, 15, 15, 0.9);
-    border-radius: 15px;
-    border: 1px solid #f31414;
-    text-align: center;
-    display: none;
-  }
-
-  .qr-img {
-    width: 150px;
-    height: 150px;
-    background: #ffffff;
-    padding: 6px;
-    border-radius: 10px;
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>حكاية ستور | Hykaya Store</title>
+  <meta name="description" content="متجر حكاية ستور - تسوق أفضل المنتجات واطلب مباشرة عبر واتساب.">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <header>
+    <div class="top">
+      <div class="brand" onclick="brandTap()">
+        <img class="logo-img" src="./Hmm.jpg" alt="حكاية" onerror="fixImg(this)">
+        <div>hykaya store</div>
+      </div>
+      <button class="pri cart-btn" onclick="openSheet('cartSheet')">
+        <span class="cart-ico">🛒</span>
+        <span>السلة (<span id="cartCount">0</span>)</span>
+      </button>
+    </div>
+    <input id="q" type="search" placeholder="ابحث عن منتج أو مواصفات..." oninput="render()">
+    <div id="catBar" class="cat-bar"></div>
+  </header>
 
-<div class="header-info">
-  <div class="store-title">Hekaya Store</div>
-  <div class="store-subtitle">جميع خدمات البلايستيشن | 01020020343</div>
-</div>
+  <section class="hero-wrap empty">
+    <div id="hero" class="hero"></div>
+    <div id="heroDots" class="hero-dots"></div>
+  </section>
 
-<h1 id="msgs" class="page-title">Hekaya Store Exploit Host</h1>
-<hr>
+  <main>
+    <div id="grid" class="grid"></div>
+  </main>
 
-<div id="menu">
-  <div class="fw-header">Select Your Firmware</div>
+  <a id="waLink" class="wa-fab" href="https://wa.me/201020020343" target="_blank" rel="noopener" aria-label="واتساب">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.54.73 4.91 2 6.91L3.67 28.3l5.55-1.46A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm6.64 18.43c-.28.79-1.64 1.51-2.26 1.6-.58.09-1.32.12-2.13-.14-.49-.16-1.12-.37-1.93-.72-3.4-1.47-5.62-4.88-5.79-5.11-.17-.23-1.38-1.84-1.38-3.51 0-1.67.87-2.49 1.18-2.83.31-.34.68-.43.91-.43.23 0 .46 0 .66.01.21.01.5-.08.78.6.28.69.96 2.35 1.05 2.52.09.17.14.37.03.6-.11.23-.17.37-.34.57-.17.2-.36.45-.51.6-.17.17-.35.36-.15.7.2.34.89 1.47 1.91 2.38 1.31 1.17 2.42 1.53 2.76 1.7.34.17.54.14.74-.09.2-.23.85-.99 1.08-1.33.23-.34.46-.28.77-.17.31.11 1.99.94 2.33 1.11.34.17.57.26.65.4.08.14.08.82-.2 1.61z"/>
+    </svg>
+  </a>
 
-  <button
-    class="btn btn-multi"
-    onmouseover="msgs.innerHTML='Launch GoldHEN Multi FW Host (g2all)'"
-    onmouseout="msgs.innerHTML='Hekaya Store Exploit Host'"
-    onclick="location.replace('g2all/index.html')"
-  >
-    GoldHEN Multi FW
-  </button>
+  <nav class="nav" style="--nav-i:0">
+    <div class="nav-indicator"></div>
+    <button class="nav-btn active" data-idx="0" onclick="setMode('all');setNav(0)">
+      <span class="ico">⌂</span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-btn" data-idx="1" onclick="setNav(1);openCats('')">
+      <span class="ico">⊞</span>
+      <span>الأقسام</span>
+    </button>
+    <button class="nav-btn" data-idx="2" onclick="setMode('best');setNav(2)">
+      <span class="ico">🔥</span>
+      <span>الأكثر مبيعاً</span>
+    </button>
+  </nav>
 
-  <br><br>
+  <div id="catsSheet" class="backdrop" onclick="bgClose(event,'catsSheet')">
+    <div class="sheet">
+      <div id="catsBody"></div>
+      <button style="width:100%;margin-top:12px" onclick="closeSheet('catsSheet')">إغلاق</button>
+    </div>
+  </div>
 
-  <button
-    class="btn btn-onln"
-    onmouseover="msgs.innerHTML='Support our store and services'"
-    onmouseout="msgs.innerHTML='Hekaya Store Exploit Host'"
-    onclick="donations()"
-  >
-    Donations (Cryptocurrencies)
-  </button>
-</div>
+  <div id="detailSheet" class="backdrop" onclick="bgClose(event,'detailSheet')">
+    <div class="sheet">
+      <div id="detailBody"></div>
+      <button style="width:100%;margin-top:10px" onclick="closeSheet('detailSheet')">إغلاق</button>
+    </div>
+  </div>
 
-<div id="crypto">
-  <h1 style="font-size: 18px;color: #f31414;">Donate with Bitcoin (BTC):</h1>
-  <img src="btc-qr.png" alt="BTC QR Code" class="qr-img">
-  <br>
-  <h1 style="font-size: 16px; word-break: break-all;">bc1q6cnsykmvem6zgw8wag3ygee0jkhtxj6rkp2nrm</h1>
-  <br>
-  <h1 style="font-size: 18px;color: #f31414;">Donate with Ethereum (ETH):</h1>
-  <img src="eth-qr.png" alt="ETH QR Code" class="qr-img">
-  <h1 style="font-size: 16px; word-break: break-all;">0x7Ae1825ddE196925dB8B7832F436cA0eAeaF932c</h1>
-  <br>
-  <button class="btn" onclick="load_menu()"> Return </button>
-</div>
+  <div id="cartSheet" class="backdrop" onclick="bgClose(event,'cartSheet')">
+    <div class="sheet">
+      <h3>سلة المشتريات</h3>
+      <div id="cartBody"></div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+        <input id="cName" placeholder="الاسم">
+        <input id="cAddr" placeholder="العنوان">
+        <input id="cPhone" placeholder="رقم الهاتف">
+        <button class="wa" onclick="sendWA()">إرسال الطلب عبر واتساب</button>
+        <button onclick="closeSheet('cartSheet')">إغلاق</button>
+      </div>
+    </div>
+  </div>
 
-<script>
-function donations(){
-  document.getElementById("crypto").style.display = "block";
-  document.getElementById("menu").style.display = "none";
-}
+  <div id="editProdSheet" class="backdrop" onclick="bgClose(event,'editProdSheet')">
+    <div class="sheet">
+      <h3>تعديل المنتج</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <input id="eTitle" placeholder="اسم المنتج">
+        <input id="ePrice" type="number" placeholder="السعر بالجنيه">
+        <input id="eCat" list="catOptions" placeholder="المصنف (مثال: بلايستيشن / أذرع / أذرع 4)">
+        <textarea id="eImgs" rows="3" placeholder="روابط الصور (سطر لكل صورة أو مفصولة بفاصلة)"></textarea>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)">
+          <input id="eBest" type="checkbox" style="width:auto"> ضمن الأكثر مبيعاً
+        </label>
+        <button class="pri" onclick="saveProdEdit()">حفظ التعديلات</button>
+        <button onclick="closeSheet('editProdSheet')">إلغاء</button>
+      </div>
+    </div>
+  </div>
 
-function load_menu(){
-  document.getElementById("menu").style.display = "block";
-  document.getElementById("crypto").style.display = "none";
-}
-</script>
+  <div id="specsSheet" class="backdrop" onclick="bgClose(event,'specsSheet')">
+    <div class="sheet">
+      <h3 id="specsTitle">المواصفات</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <textarea id="editSpecsText" rows="5" placeholder="مثال:&#10;البطارية: 3600mAh&#10;البلوتوث: 5.3"></textarea>
+        <textarea id="editSpecsDesc" rows="3" placeholder="وصف المنتج..."></textarea>
+        <button class="pri" onclick="saveProdSpecs()">حفظ المواصفات</button>
+        <button onclick="closeSheet('specsSheet')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminSheet" class="backdrop" onclick="bgClose(event,'adminSheet')">
+    <div class="sheet">
+      <h3>لوحة الإدارة</h3>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+        <b>رقم واتساب الطلبات</b>
+        <div style="display:flex;gap:8px">
+          <input id="waInput" placeholder="2010xxxxxxxx">
+          <button class="pri" onclick="saveWA()">حفظ</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+        <b>إضافة منتج</b>
+        <input id="pTitle" placeholder="اسم المنتج">
+        <input id="pPrice" type="number" placeholder="السعر بالجنيه">
+        <input id="pCat" list="catOptions" placeholder="المصنف (مثال: بلايستيشن / أذرع / أذرع 4)">
+        <datalist id="catOptions"></datalist>
+        <textarea id="pImg" rows="2" placeholder="روابط الصور (سطر لكل صورة أو مفصولة بفاصلة)"></textarea>
+        <textarea id="pSpecs" rows="3" placeholder="المواصفات (مفتاح: قيمة في كل سطر)"></textarea>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)">
+          <input id="pBest" type="checkbox" style="width:auto"> ضمن الأكثر مبيعاً
+        </label>
+        <div style="display:flex;gap:8px">
+          <button class="pri" style="flex:1" onclick="addProd(true)">حفظ المنتج</button>
+          <button style="flex:1" onclick="addProd(false)">حفظ وإغلاق</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+        <b>إضافة جماعية</b>
+        <textarea id="pBulk" rows="3" placeholder="الاسم | السعر | بلايستيشن / أذرع / أذرع 4 | رابط1 | رابط2"></textarea>
+        <button onclick="addBulk()">إضافة السطور</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+        <b>الحصريات (البانر)</b>
+        <input id="hTitle" placeholder="عنوان الحصرية">
+        <input id="hSub" placeholder="وصف مختصر">
+        <input id="hCat" list="catOptions" placeholder="المصنف المرتبط">
+        <input id="hImg" placeholder="مسار صورة البانر">
+        <button onclick="addHeroSlide()">إضافة حصرية</button>
+        <div id="heroAdminList"></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+        <b>باني الأقسام الشجري (حُر بدون قيود)</b>
+        <div id="catBuilder" class="cat-builder"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" onclick="addBuilderRoot()">+ قسم رئيسي</button>
+          <button type="button" class="pri" onclick="saveBuilderTree()">حفظ شجرة الأقسام</button>
+        </div>
+        <div id="catAdminList"></div>
+      </div>
+
+      <div style="margin-bottom:14px">
+        <b>المنتجات (<span id="adminCount">0</span>)</b>
+        <div id="adminList"></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button type="button" class="pri" onclick="downloadProjectFile()">تحميل ملف المشروع (JSON)</button>
+        <button type="button" onclick="downloadJSON()">تحميل products.json</button>
+        <button type="button" onclick="resetSession()">تصفير الجلسة</button>
+        <button type="button" onclick="closeSheet('adminSheet')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="./app.js"></script>
 </body>
 </html>
