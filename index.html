@@ -1,186 +1,109 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>حكاية ستور | Hykaya Store</title>
-  <meta name="description" content="متجر حكاية ستور - تسوق أفضل المنتجات واطلب مباشرة عبر واتساب.">
-  <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hekaya Store - PS4 GoldHEN Host</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="top">
-      <div class="brand" onclick="brandTap()">
-        <img class="logo-img" src="./Hmm.jpg" alt="حكاية" onerror="fixImg(this)">
-        <div>hykaya store</div>
-      </div>
-      <button class="pri cart-btn" onclick="openSheet('cartSheet')">
-        <span class="cart-ico">🛒</span>
-        <span>السلة (<span id="cartCount">0</span>)</span>
-      </button>
-    </div>
-    <input id="q" type="search" placeholder="ابحث عن منتج أو مواصفات..." oninput="render()">
-    <div id="catBar" class="cat-bar"></div>
-  </header>
-
-  <section class="hero-wrap empty">
-    <div id="hero" class="hero"></div>
-    <div id="heroDots" class="hero-dots"></div>
-  </section>
-
-  <main>
-    <div id="grid" class="grid"></div>
-  </main>
-
-  <a id="waLink" class="wa-fab" href="https://wa.me/201020020343" target="_blank" rel="noopener" aria-label="واتساب">
-    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
-      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.54.73 4.91 2 6.91L3.67 28.3l5.55-1.46A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm6.64 18.43c-.28.79-1.64 1.51-2.26 1.6-.58.09-1.32.12-2.13-.14-.49-.16-1.12-.37-1.93-.72-3.4-1.47-5.62-4.88-5.79-5.11-.17-.23-1.38-1.84-1.38-3.51 0-1.67.87-2.49 1.18-2.83.31-.34.68-.43.91-.43.23 0 .46 0 .66.01.21.01.5-.08.78.6.28.69.96 2.35 1.05 2.52.09.17.14.37.03.6-.11.23-.17.37-.34.57-.17.2-.36.45-.51.6-.17.17-.35.36-.15.7.2.34.89 1.47 1.91 2.38 1.31 1.17 2.42 1.53 2.76 1.7.34.17.54.14.74-.09.2-.23.85-.99 1.08-1.33.23-.34.46-.28.77-.17.31.11 1.99.94 2.33 1.11.34.17.57.26.65.4.08.14.08.82-.2 1.61z"/>
-    </svg>
-  </a>
-
-  <nav class="nav" style="--nav-i:0">
-    <div class="nav-indicator"></div>
-    <button class="nav-btn active" data-idx="0" onclick="setMode('all');setNav(0)">
-      <span class="ico">⌂</span>
-      <span>الرئيسية</span>
-    </button>
-    <button class="nav-btn" data-idx="1" onclick="setNav(1);openCats('')">
-      <span class="ico">⊞</span>
-      <span>الأقسام</span>
-    </button>
-    <button class="nav-btn" data-idx="2" onclick="setMode('best');setNav(2)">
-      <span class="ico">🔥</span>
-      <span>الأكثر مبيعاً</span>
-    </button>
-  </nav>
-
-  <div id="catsSheet" class="backdrop" onclick="bgClose(event,'catsSheet')">
-    <div class="sheet">
-      <div id="catsBody"></div>
-      <button style="width:100%;margin-top:12px" onclick="closeSheet('catsSheet')">إغلاق</button>
-    </div>
+<div class="wrap">
+  <div class="hero-brand">
+    <div class="hm-big">HM</div>
+    <div class="hero-title">حكاية إستور</div>
   </div>
 
-  <div id="detailSheet" class="backdrop" onclick="bgClose(event,'detailSheet')">
-    <div class="sheet">
-      <div id="detailBody"></div>
-      <button style="width:100%;margin-top:10px" onclick="closeSheet('detailSheet')">إغلاق</button>
-    </div>
+  <div class="contact-line">
+    <span>Hekaya Store |</span>
+    <span class="phone-big" id="phoneNum">01020020343</span>
+    <button type="button" class="copy-btn" id="copyBtn" onclick="copyPhone()">نسخ الرقم</button>
   </div>
 
-  <div id="cartSheet" class="backdrop" onclick="bgClose(event,'cartSheet')">
-    <div class="sheet">
-      <h3>سلة المشتريات</h3>
-      <div id="cartBody"></div>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
-        <input id="cName" placeholder="الاسم">
-        <input id="cAddr" placeholder="العنوان">
-        <input id="cPhone" placeholder="رقم الهاتف">
-        <button class="wa" onclick="sendWA()">إرسال الطلب عبر واتساب</button>
-        <button onclick="closeSheet('cartSheet')">إغلاق</button>
-      </div>
+  <div class="status-bar">
+    <div class="status-main">
+      <span class="dot" id="statusDot"></span>
+      <span id="msgs">Ready - Hekaya Store Host</span>
     </div>
+    <div class="status-sub">Supported Firmwares: 5.05, 7.00 - 14.02</div>
+    <div class="diag-line" id="diagInfo">FW: Detecting... | Host: Root</div>
   </div>
 
-  <div id="editProdSheet" class="backdrop" onclick="bgClose(event,'editProdSheet')">
-    <div class="sheet">
-      <h3>تعديل المنتج</h3>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <input id="eTitle" placeholder="اسم المنتج">
-        <input id="ePrice" type="number" placeholder="السعر بالجنيه">
-        <input id="eCat" list="catOptions" placeholder="المصنف (مثال: بلايستيشن / أذرع / أذرع 4)">
-        <textarea id="eImgs" rows="3" placeholder="روابط الصور (سطر لكل صورة أو مفصولة بفاصلة)"></textarea>
-        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)">
-          <input id="eBest" type="checkbox" style="width:auto"> ضمن الأكثر مبيعاً
-        </label>
-        <button class="pri" onclick="saveProdEdit()">حفظ التعديلات</button>
-        <button onclick="closeSheet('editProdSheet')">إلغاء</button>
-      </div>
-    </div>
+  <div class="grid">
+    <a class="card" href="g2all/index.html">
+      <svg class="card-icon" viewBox="0 0 24 24"><path d="M5 18l-2-11 5.5 3.5L12 5l3.5 5.5L21 7l-2 11H5zm0 2h14v2H5v-2z"/></svg>
+      <div class="card-title">GoldHEN v2.4b18.14</div>
+      <div class="card-desc">الدخول لصفحة الاستغلال الرئيسية</div>
+    </a>
+
+    <a class="card" href="https://wa.me/201020020343" target="_blank" rel="noopener">
+      <svg class="card-icon silver" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h4l-2 3h14l-2-3h4c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-11 7H8v2H6v-2H4v-2h2V9h2v2h2v2zm5 2c-.8 0-1.5-.7-1.5-1.5S14.2 12 15 12s1.5.7 1.5 1.5S15.8 15 15 15zm3-3c-.8 0-1.5-.7-1.5-1.5S17.2 9 18 9s1.5.7 1.5 1.5S18.8 12 18 12z"/></svg>
+      <div class="card-title ar">تحميل ألعاب</div>
+      <div class="card-desc">ألعاب بلايستيشن 4 و 5</div>
+    </a>
+
+    <a class="card" href="https://wa.me/201020020343" target="_blank" rel="noopener">
+      <svg class="card-icon silver" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.14 7.14 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      <div class="card-title ar">برمجة وصيانة</div>
+      <div class="card-desc">تعديل السوفت وير والواجهة</div>
+    </a>
+
+    <a class="card" href="https://wa.me/201020020343" target="_blank" rel="noopener">
+      <svg class="card-icon green" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.66 15L2 22l5.15-1.35A10 10 0 1 0 12 2zm5.2 14.3c-.22.62-1.28 1.19-1.78 1.26-.48.07-1.08.1-1.75-.11-.4-.13-.92-.3-1.59-.59-2.8-1.21-4.63-4.03-4.77-4.22-.14-.19-1.14-1.52-1.14-2.9s.72-2.06.98-2.34c.26-.28.56-.35.75-.35h.54c.17 0 .41-.06.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.38-.42.51-.14.14-.29.3-.12.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.65.78 1.93.92.28.14.47.21.54.33.07.12.07.7-.15 1.32z"/></svg>
+      <div class="card-title ar">دعم فني واتساب</div>
+      <div class="card-desc">01020020343</div>
+    </a>
+
+    <a class="card wide" href="g2all/cachewobkot.html">
+      <svg class="card-icon red" viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/></svg>
+      <div class="card-title">Offline Cache</div>
+      <div class="card-desc">تثبيت الكاش للتشغيل بدون إنترنت</div>
+    </a>
   </div>
 
-  <div id="specsSheet" class="backdrop" onclick="bgClose(event,'specsSheet')">
-    <div class="sheet">
-      <h3 id="specsTitle">المواصفات</h3>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <textarea id="editSpecsText" rows="5" placeholder="مثال:&#10;البطارية: 3600mAh&#10;البلوتوث: 5.3"></textarea>
-        <textarea id="editSpecsDesc" rows="3" placeholder="وصف المنتج..."></textarea>
-        <button class="pri" onclick="saveProdSpecs()">حفظ المواصفات</button>
-        <button onclick="closeSheet('specsSheet')">إلغاء</button>
-      </div>
-    </div>
+  <div class="ps-glyphs">✕ ○ △ □</div>
+  <div class="footer-note">
+    كل ما يخص البلايستيشن .. في مكان واحد | حكاية إستور<br>
+    اختر القسم المطلوب أو ادخل على GoldHEN لبدء الاستغلال
   </div>
+</div>
 
-  <div id="adminSheet" class="backdrop" onclick="bgClose(event,'adminSheet')">
-    <div class="sheet">
-      <h3>لوحة الإدارة</h3>
+<script>
+(function() {
+  var ua = navigator.userAgent.match(/PlayStation 4[ /]([\d.]+)/i);
+  var diag = document.getElementById("diagInfo");
+  if (diag) {
+    diag.textContent = "FW: " + (ua ? ua[1] : "Non-PS4") + " | Host: Root";
+  }
+})();
 
-      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
-        <b>رقم واتساب الطلبات</b>
-        <div style="display:flex;gap:8px">
-          <input id="waInput" placeholder="2010xxxxxxxx">
-          <button class="pri" onclick="saveWA()">حفظ</button>
-        </div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
-        <b>إضافة منتج</b>
-        <input id="pTitle" placeholder="اسم المنتج">
-        <input id="pPrice" type="number" placeholder="السعر بالجنيه">
-        <input id="pCat" list="catOptions" placeholder="المصنف (مثال: بلايستيشن / أذرع / أذرع 4)">
-        <datalist id="catOptions"></datalist>
-        <textarea id="pImg" rows="2" placeholder="روابط الصور (سطر لكل صورة أو مفصولة بفاصلة)"></textarea>
-        <textarea id="pSpecs" rows="3" placeholder="المواصفات (مفتاح: قيمة في كل سطر)"></textarea>
-        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)">
-          <input id="pBest" type="checkbox" style="width:auto"> ضمن الأكثر مبيعاً
-        </label>
-        <div style="display:flex;gap:8px">
-          <button class="pri" style="flex:1" onclick="addProd(true)">حفظ المنتج</button>
-          <button style="flex:1" onclick="addProd(false)">حفظ وإغلاق</button>
-        </div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
-        <b>إضافة جماعية</b>
-        <textarea id="pBulk" rows="3" placeholder="الاسم | السعر | بلايستيشن / أذرع / أذرع 4 | رابط1 | رابط2"></textarea>
-        <button onclick="addBulk()">إضافة السطور</button>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
-        <b>الحصريات (البانر)</b>
-        <input id="hTitle" placeholder="عنوان الحصرية">
-        <input id="hSub" placeholder="وصف مختصر">
-        <input id="hCat" list="catOptions" placeholder="المصنف المرتبط">
-        <input id="hImg" placeholder="مسار صورة البانر">
-        <button onclick="addHeroSlide()">إضافة حصرية</button>
-        <div id="heroAdminList"></div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
-        <b>باني الأقسام الشجري (حُر بدون قيود)</b>
-        <div id="catBuilder" class="cat-builder"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" onclick="addBuilderRoot()">+ قسم رئيسي</button>
-          <button type="button" class="pri" onclick="saveBuilderTree()">حفظ شجرة الأقسام</button>
-        </div>
-        <div id="catAdminList"></div>
-      </div>
-
-      <div style="margin-bottom:14px">
-        <b>المنتجات (<span id="adminCount">0</span>)</b>
-        <div id="adminList"></div>
-      </div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:8px">
-        <button type="button" class="pri" onclick="downloadProjectFile()">تحميل ملف المشروع (JSON)</button>
-        <button type="button" onclick="downloadJSON()">تحميل products.json</button>
-        <button type="button" onclick="resetSession()">تصفير الجلسة</button>
-        <button type="button" onclick="closeSheet('adminSheet')">إغلاق</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast"></div>
-  <script src="./app.js"></script>
+function copyPhone() {
+  var num = "01020020343";
+  var btn = document.getElementById("copyBtn");
+  function done() {
+    if (btn) {
+      btn.textContent = "تم النسخ";
+      setTimeout(function() { btn.textContent = "نسخ الرقم"; }, 1800);
+    }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(num).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+  function fallback() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = num;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    } catch (e) {
+      if (btn) btn.textContent = num;
+    }
+  }
+}
+</script>
 </body>
 </html>
